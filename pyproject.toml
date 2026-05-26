@@ -1,0 +1,27 @@
+[project]
+name = "django-in-26"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "django>=5.2.14",
+    "django-ninja>=1.6.2",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "djangonaut.settings"
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+python_files = ["tests.py", "test_*.py", "*_test.py"]
+markers = [
+    "transaction_db: mark test to use transaction-level database isolation",
+]
+
+[dependency-groups]
+dev = [
+    "factory-boy>=3.3.3",
+    "pytest-asyncio>=1.4.0",
+    "pytest-django>=4.12.0",
+    "pytest>=9.0.3",
+]
